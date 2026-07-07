@@ -1,10 +1,6 @@
 package com.scada.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Lob;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -23,8 +19,8 @@ public class CanvasData
 	private int id;
 	
     @Lob
+    @Column(name ="canvas_data",columnDefinition = "LONGTEXT")
 	private String canvasData;
-
     public String getCanvasJson() {
         return canvasData;
     }
